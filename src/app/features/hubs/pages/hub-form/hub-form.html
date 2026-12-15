@@ -1,0 +1,68 @@
+<div class="example-container">
+
+    <mat-card>
+        <mat-card-header>
+            <mat-card-title>
+                {{ id() ? 'Edit Hub' : 'New Hub' }}
+            </mat-card-title>
+        </mat-card-header>
+
+
+        <mat-card-content>
+            <form [formGroup]="hubForm" (ngSubmit)="onSubmit()">
+
+                <mat-form-field appearance="outline">
+
+                    <mat-label> ROOM NUMBER </mat-label>
+
+                    <mat-select formControlName="roomNumber">
+                        <mat-option [value]="1"> Room 01 </mat-option>
+                        <mat-option [value]="2"> Room 02 </mat-option>
+                        <mat-option [value]="3"> Room 03 </mat-option>
+                        <mat-option [value]="4"> Room 04 </mat-option>
+                    </mat-select>
+
+                </mat-form-field>
+
+                <div class="capacity">
+
+                    <strong> CAPACITY </strong>
+
+                    <mat-radio-group formControlName="capacity">
+                        <mat-radio-button value="1-2">1-2</mat-radio-button>
+                        <mat-radio-button value="3-5">3-5</mat-radio-button>
+                        <mat-radio-button value="6-10">6-10</mat-radio-button>
+                    </mat-radio-group>
+
+                </div>
+
+                <mat-form-field appearance="outline">
+
+                    <mat-label> EQUIPMENT </mat-label>
+
+                    <mat-select formControlName="equipment" multiple>
+                        <mat-option value="Cable">Cable</mat-option>
+                        <mat-option value="TV">TV</mat-option>
+                        <mat-option value="Projector">Projector</mat-option>
+                    </mat-select>
+
+                </mat-form-field>
+
+                @if (saveError()) {
+                <p class="error">{{ saveError() }}</p>
+                }
+
+                <div class="actions">
+                    <button mat-stroked-button type="button" routerLink="/hubs">
+                        Cancel
+                    </button>
+
+                    <button mat-flat-button type="submit" [disabled]="hubForm.invalid || saving()">
+                        Save
+                    </button>
+                </div>
+
+            </form>
+        </mat-card-content>
+    </mat-card>
+</div>

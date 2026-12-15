@@ -1,0 +1,27 @@
+<div class="container py-4">
+    <h2 class="mb-4">AVAILABLE HUBS</h2>
+
+    @let s = state();
+
+    @if (s.status === 'loading') {
+        <div class="alert alert-info" role="status">
+            Loading Hubs...
+        </div>
+    } @else if (s.status === 'error') {
+        <div class="alert alert-danger" role="alert">
+            {{ s.message }}
+        </div>
+    } @else if (s.data.length === 0) {
+        <div class="alert alert-secondary">
+            No Hubs available at the moment.
+        </div>
+    } @else {
+        <div class="row g-3">
+            @for (hub of s.data; track hub._id) {
+                <div class="col-12 col-md-6 col-lg-4">
+                    <app-hub-card [hub]="hub" />
+                </div>
+            }
+        </div>
+    }
+</div>
