@@ -1,0 +1,92 @@
+<div class="example-container">
+
+    <mat-card>
+
+        <mat-card-header>
+            <mat-card-title>
+                {{ id() ? 'Edit Booking' : 'Make a Reservation' }}
+            </mat-card-title>
+        </mat-card-header>
+
+        <mat-card-content>
+            <form [formGroup]="bookingForm" (ngSubmit)="onSubmit()">
+
+                <!-- SELECT HUB -->
+                <!-- //#region ChatGPT -->
+                @if (hub(); as selectedHub) {
+                <div class="hub-info">
+                    <h3>Room {{ selectedHub.roomNumber }}</h3>
+                    <p>Capacity: {{ selectedHub.capacity }}</p>
+                    <p>Price per day: €{{ selectedHub.price }}</p>
+                </div>
+                }
+                <!-- //#endchatGPT -->
+
+                <mat-form-field>
+                    <mat-label>CUSTOMER NAME</mat-label>
+                    <input matInput formControlName="customerName">
+
+                    @if (bookingForm.controls.customerName.hasError('required')) {
+                    <mat-error>Customer name is required</mat-error>
+                    }
+                </mat-form-field>
+
+                <!--  CHECK IN -->
+                <mat-form-field appearance="outline">
+
+                    <mat-label>CHECKING</mat-label>
+
+                    <input matInput [matDatepicker]="checking" formControlName="checking" />
+                    <mat-datepicker-toggle matIconSuffix [for]="checking" />
+                    <mat-datepicker #checking>
+
+                        <mat-datepicker-actions>
+                            <button matButton matDatepickerCancel type="button">Cancel</button>
+                            <button matButton="elevated" matDatepickerApply type="button">Apply</button>
+                        </mat-datepicker-actions>
+
+                    </mat-datepicker>
+
+                </mat-form-field>
+
+                <!--  CHECK OUT -->
+                <mat-form-field appearance="outline">
+
+                    <mat-label>CHECKOUT</mat-label>
+
+                    <input matInput [matDatepicker]="checkout" formControlName="checkout" />
+                    <mat-datepicker-toggle matIconSuffix [for]="checkout" />
+                    <mat-datepicker #checkout>
+
+                        <mat-datepicker-actions>
+                            <button type="button" matButton matDatepickerCancel>Cancel</button>
+                            <button type="button" matButton="elevated" matDatepickerApply>Apply</button>
+                        </mat-datepicker-actions>
+
+                    </mat-datepicker>
+
+                </mat-form-field>
+
+                @if (saveError()) {
+                <p class="error">{{ saveError() }}</p>
+                }
+
+                <div class="actions">
+                    <!-- BTN_CANCEL -->
+                    <button mat-stroked-button type="button" [routerLink]="['/hubs']"> Cancel </button>
+
+                    @if (flow() === 'booking-first' && !id()){
+
+                    <!-- btn_BOOK THIS HUB -->
+                    <button type="button" (click)="continueReservation()" [disabled]="bookingForm.invalid"> Continue to
+                        Reservation </button>
+                    } @else {
+                    <!-- BTN_BACK -->
+                    <button mat-flat-button type="submit" [disabled]="bookingForm.invalid || saving()"> Save </button>
+                    }
+                </div>
+
+            </form>
+        </mat-card-content>
+    </mat-card>
+</div>

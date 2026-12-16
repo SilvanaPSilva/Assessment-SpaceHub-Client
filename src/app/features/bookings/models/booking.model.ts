@@ -1,5 +1,6 @@
 export interface Booking {
-    _id: string;
+  _id: string;
+  customerName: string;
   hubId: string;
   checking: string;
   checkout: string;
@@ -8,12 +9,14 @@ export interface Booking {
 }
 
 export interface CreateBookingDto {
+  customerName: string;
   hubId: string;
   checking: string;
   checkout: string;
 }
 
 export interface UpdateBookingDto {
+  customerName?: string;
   hubId?: string;
   checking?: string;
   checkout?: string;

@@ -7,7 +7,6 @@
             </mat-card-title>
         </mat-card-header>
 
-
         <mat-card-content>
             <form [formGroup]="hubForm" (ngSubmit)="onSubmit()">
 
@@ -53,12 +52,21 @@
                 }
 
                 <div class="actions">
-                    <button mat-stroked-button type="button" routerLink="/hubs">
+                    <button mat-stroked-button type="button" [routerLink]="id() ? ['/hubs', id()] : ['/hubs']">
                         Cancel
                     </button>
 
-                    <button mat-flat-button type="submit" [disabled]="hubForm.invalid || saving()">
+                    <!-- <button mat-flat-button type="submit" [disabled]="hubForm.invalid || saving()">
                         Save
+                    </button> -->
+
+                    <!-- btn_BOOK THIS HUB -->
+                    <button mat-flat-button type="submit" [disabled]="hubForm.invalid || saving()">
+
+                        {{ !id() || bookingId() || flow() === 'booking-first'
+                        ? 'Save'
+                        : 'Continue to Reservation' }}
+
                     </button>
                 </div>
 

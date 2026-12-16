@@ -1,0 +1,22 @@
+.container {
+    max-width: 700px;
+    margin: 40px auto;
+    padding: 16px;
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 24px;
+}
+
+.hub-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+@media (max-width: 600px) {
+    .hub-grid {
+        grid-template-columns: 1fr;
+    }
+}

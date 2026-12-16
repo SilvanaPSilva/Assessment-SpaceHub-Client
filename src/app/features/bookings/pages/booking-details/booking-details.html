@@ -1,0 +1,83 @@
+<div class="container py-4">
+    <mat-card-header>
+        <mat-card-title>
+            <h1 class="mb-4">RESERVATION DETAILS </h1>
+        </mat-card-title>
+    </mat-card-header>
+
+    @let status = state();
+
+    @if (status.status === 'loading') {
+    <div class="alert alert-info" role="status">
+        Loading Booking details...
+    </div>
+    } @else if (status.status === 'error') {
+    <div class="alert alert-danger" role="alert">
+        {{ status.message }}
+    </div>
+    } @else {
+    <div class="card border-primary shadow-sm">
+        <div class="card-body">
+            <hr>
+            <h2 class="card-title text-primary"> Booking Information & Costs </h2>
+
+            <div class="card-body">
+                <mat-card-title>
+                    <h1 class="mb-4">{{ status.data.customerName }} </h1>
+                </mat-card-title>
+
+                <p>Checking: {{ status.data.checking | date:'dd/MM/yyyy' }}</p>
+                <p>Checkout: {{ status.data.checkout | date:'dd/MM/yyyy' }}</p>
+                <p>Total Days: {{ status.data.totalDays }}</p>
+                <p>Invoice: €{{ status.data.invoice }}</p>
+
+                <!-- btn_Edit -->
+                <a matButton="filled" [routerLink]="['/bookings', status.data._id, 'edit']">
+                    Edit
+                </a>
+
+                <!-- btn_Delete -->
+                <button matButton="outlined" (click)="deleteBooking(status.data)" [disabled]="deleting()">
+                    Delete
+                </button>
+
+                <!-- btn_Back -->
+                <a matButton="outlined" routerLink="/bookings"> Back </a>
+
+                @if (deleteError(); as message) {
+                <p class="error">{{ message }}</p>
+                }
+                <p class="text-body-secondary small mb-0"> ID: {{ id() }} </p>
+                <hr>
+
+                <h2 class="card-title text-primary"> Meeting Room </h2>
+
+                <!-- HUB DETAILS -->
+                @if (hub(); as selectedHub) {
+                <img class="hub-image" [src]="'/images/' + selectedHub.capacity + '.svg'" alt="Meeting room">
+                <div class="hub-info">
+                    <h3>Room {{ selectedHub.roomNumber }}</h3>
+                    <p>Capacity: {{ selectedHub.capacity }}</p>
+                    <p>Price per day: €{{ selectedHub.price }}</p>
+                    @if ( selectedHub.equipment?.length ){
+                    <p>Equipment: {{ selectedHub.equipment?.join(', ') }}</p>
+                    }
+                </div>
+                }
+
+                @if (hubError()) {
+                <p class="error">{{ hubError() }}</p>
+                }
+
+                <!-- btn_Edit -->
+                <a matButton="filled" [routerLink]="['/hubs', status.data.hubId, 'edit']"
+                    [queryParams]="{ bookingId: status.data._id }">
+                    Edit Hub
+                </a>
+
+            </div>
+        </div>
+
+        
+    </div>
+}

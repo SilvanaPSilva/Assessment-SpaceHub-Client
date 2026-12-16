@@ -1,0 +1,26 @@
+<div class="container py-4">
+    <h2 class="mb-4">HUB RESERVATIONS - BOOKINGS MANAGEMENTS </h2>
+    <h2>Manage your bookings</h2>
+
+    @let status = state();
+
+    @if (status.status === 'loading') {
+    <div class="alert alert-info" role="status">
+        Loading Bookings...
+    </div>
+    } @else if (status.status === 'error') {
+    <div class="alert alert-danger" role="alert">
+        {{ status.message }}
+    </div>
+    } @else if (status.data.length === 0) {
+    <div class="alert alert-secondary">
+        No bookings at the moment.
+    </div>
+    } @else {
+    <div class="booking-grid">
+        @for (booking of status.data; track booking._id) {
+        <app-booking-card [booking]="booking" />
+        }
+    </div>
+    }
+</div>

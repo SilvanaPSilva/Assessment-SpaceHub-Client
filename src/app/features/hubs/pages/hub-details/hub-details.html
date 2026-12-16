@@ -1,39 +1,38 @@
 <div class="container py-4">
     <h2 class="mb-4">Hub Details</h2>
 
-    @let s = state();
+    @let status = state();
 
-    @if (s.status === 'loading') {
+    @if (status.status === 'loading') {
     <div class="alert alert-info" role="status">
         Loading Hub details...
     </div>
-    } @else if (s.status === 'error') {
+    } @else if (status.status === 'error') {
     <div class="alert alert-danger" role="alert">
-        {{ s.message }}
+        {{ status.message }}
     </div>
     } @else {
     <div class="card border-primary shadow-sm">
         <div class="card-body">
-            <h3 class="card-title text-primary">
-                Room {{ s.data.roomNumber }}
-            </h3>
+            <h1 class="card-title text-primary"> Room {{ status.data.roomNumber }} </h1>
+            <!-- btn_BOOK THIS HUB -->
+            <button mat-flat-button [routerLink]="['/bookings/new', status.data._id]"> Book this Hub </button>
 
-            <img class="hub-image" [src]="'/images/' + s.data.capacity + '.svg'" alt="Meeting room">
+            <img class="hub-image" [src]="'/images/' + status.data.capacity + '.svg'" alt="Meeting room">
 
-            <p>Capacity: {{ s.data.capacity }}</p>
+            <p>Capacity: {{ status.data.capacity }}</p>
 
-            @if ( s.data.equipment?.length ){
-            <p>Equipment: {{ s.data.equipment?.join(', ') }}</p>
+            @if ( status.data.equipment?.length ){
+            <p>Equipment: {{ status.data.equipment?.join(', ') }}</p>
             }
 
-            <p>Price: €{{ s.data.price }}</p>
-
+            <p>Price: €{{ status.data.price }}</p>
 
             <!-- btn_Edit -->
-            <a matButton="filled" [routerLink]="['/hubs', s.data._id, 'edit']">Edit</a>
+            <a matButton="filled" [routerLink]="['/hubs', status.data._id, 'edit']">Edit</a>
 
             <!-- btn_Delete -->
-            <button matButton="outlined" (click)="deleteHub(s.data)" [disabled]="deleting()">
+            <button matButton="outlined" (click)="deleteHub(status.data)" [disabled]="deleting()">
                 Delete
             </button>
 
@@ -43,10 +42,11 @@
             @if (deleteError(); as message) {
             <p class="error">{{ message }}</p>
             }
-
             <p class="text-body-secondary small mb-0"> ID: {{ id() }} </p>
+
+
         </div>
     </div>
-    }
 
+    }
 </div>

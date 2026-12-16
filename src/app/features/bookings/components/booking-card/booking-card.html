@@ -1,0 +1,20 @@
+<!-- Cards with media area -->
+<mat-card class="example-card" appearance="outlined">
+    <mat-card-header>
+        <mat-card-title-group>
+            <!-- <img mat-card-image class="hub-image" [src]="'/images/' + hub().capacity + '.svg'" alt="Meeting room"> -->
+            
+            <mat-card-subtitle>Customer Name: {{ booking().customerName }}</mat-card-subtitle>
+            <mat-card-subtitle>Check-ing {{ booking().checking | date: 'dd/MM/yyyy'}}</mat-card-subtitle>
+            <mat-card-subtitle>Checkout {{ booking().checkout | date: 'dd/MM/yyyy'}}</mat-card-subtitle>            
+            <mat-card-subtitle> Total Days: {{ booking().totalDays}} </mat-card-subtitle>
+            <mat-card-subtitle> Invoice: € {{ booking().invoice}} </mat-card-subtitle>           
+
+        </mat-card-title-group>
+    </mat-card-header>
+
+    <mat-card-actions>
+        <a matButton="outlined" [routerLink]="['/bookings', booking()._id]"> Details </a>
+    </mat-card-actions>
+
+</mat-card>
