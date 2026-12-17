@@ -71,6 +71,7 @@ export class BookingForm implements OnInit {
   readonly hubId = input<string>();
   readonly flow = input<string>();
   readonly tomorrow = new Date();
+  readonly stepperMode = input(false);
 
   //DATE VALIDATION
   bookingForm = this.formBuilder.nonNullable.group({
@@ -92,6 +93,10 @@ export class BookingForm implements OnInit {
   // Adding a new BOOKING
   ngOnInit(): void {
     this.tomorrow.setDate(this.tomorrow.getDate() + 1);
+    if (this.stepperMode()) {
+      this.bookingForm.controls.hubId.clearValidators();
+      this.bookingForm.controls.hubId.updateValueAndValidity();
+    }
 
     const id = this.id();
 

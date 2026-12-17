@@ -1,30 +1,28 @@
 <!-- Cards with media area -->
-<mat-card class="example-card" appearance="outlined">
+<mat-card-content class="example-card" appearance="outlined" [class.selected]="selected()">
     <mat-card-header>
-
         <mat-card-title-group>
             <mat-card-title>HUB {{ hub().roomNumber}}</mat-card-title>
             <img mat-card-image class="hub-image" [src]="'/images/' + hub().capacity + '.svg'" alt="Meeting room">
         </mat-card-title-group>
     </mat-card-header>
+
     <mat-card>
-
-        <mat-card-subtitle>Capacity {{ hub().capacity}}</mat-card-subtitle>
-
+        <mat-card-subtitle>Room Capacity {{ hub().capacity}} people</mat-card-subtitle>
         @if (hub().equipment?.length) {
         <mat-card-subtitle>
             Equipment: {{ hub().equipment?.join(', ' ) || 'None'}}
         </mat-card-subtitle>
         }
     </mat-card>
+
     <mat-card-actions>
+        @if(stepperMode()){
+        <!-- btn_SELECT HUB -->
+        <button mat-flat-button type="button" (click)="hubSelected.emit(hub()._id)"> Select this Hub </button>
+        } @else{
         <!-- btn_DETAIL -->
         <a matButton="outlined" [routerLink]="['/hubs', hub()._id]"> Details </a>
-
-        <!-- btn_BOOK THIS HUB -->
-        <button mat-flat-button [routerLink]="['/bookings/new', hub()._id]" [queryParams]="{flow: 'booking-first'}"> Book this Hub </button>
-
+        }
     </mat-card-actions>
-
-
-</mat-card>
+</mat-card-content>

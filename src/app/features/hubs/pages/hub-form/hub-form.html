@@ -2,30 +2,27 @@
 
     <mat-card>
         <mat-card-header>
-            <mat-card-title>
-                {{ id() ? 'Edit Hub' : 'New Hub' }}
-            </mat-card-title>
+            <mat-card-title> {{ id() ?'Edit Room' : 'New Room' }} </mat-card-title>
         </mat-card-header>
 
         <mat-card-content>
             <form [formGroup]="hubForm" (ngSubmit)="onSubmit()">
 
+                @if (!id()){
                 <mat-form-field appearance="outline">
-
                     <mat-label> ROOM NUMBER </mat-label>
-
                     <mat-select formControlName="roomNumber">
                         <mat-option [value]="1"> Room 01 </mat-option>
                         <mat-option [value]="2"> Room 02 </mat-option>
                         <mat-option [value]="3"> Room 03 </mat-option>
                         <mat-option [value]="4"> Room 04 </mat-option>
                     </mat-select>
-
                 </mat-form-field>
+                }
 
                 <div class="capacity">
 
-                    <strong> CAPACITY </strong>
+                    <strong> ROOM CAPACITY (People) </strong>
 
                     <mat-radio-group formControlName="capacity">
                         <mat-radio-button value="1-2">1-2</mat-radio-button>
@@ -37,7 +34,7 @@
 
                 <mat-form-field appearance="outline">
 
-                    <mat-label> EQUIPMENT </mat-label>
+                    <mat-label> SELECT EQUIPMENT </mat-label>
 
                     <mat-select formControlName="equipment" multiple>
                         <mat-option value="Cable">Cable</mat-option>
@@ -51,25 +48,19 @@
                 <p class="error">{{ saveError() }}</p>
                 }
 
+                @if (!stepperMode()){
                 <div class="actions">
+
                     <button mat-stroked-button type="button" [routerLink]="id() ? ['/hubs', id()] : ['/hubs']">
                         Cancel
                     </button>
 
-                    <!-- <button mat-flat-button type="submit" [disabled]="hubForm.invalid || saving()">
-                        Save
-                    </button> -->
-
-                    <!-- btn_BOOK THIS HUB -->
                     <button mat-flat-button type="submit" [disabled]="hubForm.invalid || saving()">
-
-                        {{ !id() || bookingId() || flow() === 'booking-first'
-                        ? 'Save'
-                        : 'Continue to Reservation' }}
-
+                        Save
                     </button>
-                </div>
 
+                </div>
+                }
             </form>
         </mat-card-content>
     </mat-card>

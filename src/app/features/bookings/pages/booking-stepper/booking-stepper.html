@@ -1,0 +1,55 @@
+<mat-stepper aria-label="Horizontal stepper" [linear]="isLinear()" #stepper>
+
+    <mat-step [stepControl]="booking()?.bookingForm!" label="Booking Information">
+
+        <app-booking-form [stepperMode]="true" />
+
+        <div>
+            <button matButton matStepperNext>Next</button>
+        </div>
+
+    </mat-step>
+
+    <mat-step label="Hub List" [completed]="selectedHubId() !== null">
+
+        <app-hub-list [selectedHubId]="selectedHubId()" [stepperMode]="true" (hubSelected)="selectHub($event)" />
+
+        <p>Selected Hub: {{ booking()?.bookingForm?.controls?.hubId?.value }}</p>
+
+        <div>
+            <button matButton matStepperPrevious>Back</button>
+            <button matButton matStepperNext [disabled]="!selectedHubId()">Next</button>
+        </div>
+
+    </mat-step>
+
+    <mat-step label="Hub Detail" [completed]="bookingSaved()">
+
+        @for (hubId of [selectedHubId()]; track hubId){
+        @if (hubId){
+        <app-hub-details [id]="hubId" [stepperMode]="true"/>
+        <app-hub-form [id]="hubId" [stepperMode]="true" />
+        }
+        }
+        <p>Selected Hub: {{ booking()?.bookingForm?.controls?.hubId?.value }}</p>
+
+        <div>
+            <button matButton matStepperPrevious>Back</button>
+
+            <button mat-flat-button type="button" [disabled]="saving() || bookingSaved()" (click)="confirmBooking(stepper)"> CONFIRM BOOKING </button>
+        </div>
+
+    </mat-step>
+
+    <mat-step>
+        <ng-template matStepLabel>Done</ng-template>
+        <p>Booking sucessfully completed.</p>
+
+        <div>            
+            <button matButton (click)="resetBooking(stepper)">New Booking</button>
+            <button mat-flat-button routerLink="/bookings">Manage Booking</button>
+        </div>
+    </mat-step>
+
+
+</mat-stepper>

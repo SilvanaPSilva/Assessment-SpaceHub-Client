@@ -20,3 +20,13 @@ h2 {
         grid-template-columns: 1fr;
     }
 }
+
+.btn-confirm {
+    --mat-button-filled-container-color: #2e7d32;
+    --mat-button-filled-label-text-color: white;
+}
+
+.btn-manage {
+    --mat-button-filled-container-color: #1565c0;
+    --mat-button-filled-label-text-color: white;
+}

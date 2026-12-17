@@ -1,4 +1,4 @@
-import { Component, input } from '@angular/core';
+import { Component, input, output } from '@angular/core';
 import { Hub } from '../../models/hub.model';
 import { RouterLink } from '@angular/router';
 import { MatCardModule } from '@angular/material/card';
@@ -14,4 +14,7 @@ import { MatButtonModule } from '@angular/material/button';
 
 export class HubCard {
   hub = input.required<Hub>();
+  readonly selected = input(false)
+  readonly stepperMode = input(false)
+  hubSelected = output<string>();
 }

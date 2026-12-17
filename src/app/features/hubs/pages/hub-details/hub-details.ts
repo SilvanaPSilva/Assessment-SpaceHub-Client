@@ -20,14 +20,16 @@ import { LoadState, withLoadState } from '../../../../shared/load-state';
 })
 
 export class HubDetails {
+  // private authService = inject(AuthCustomService);
+  // isAuthenicated = this.authService.isAuthenticated;
 
   private hubService = inject(HubService);
   private readonly router = inject(Router);
 
-  // private authService = inject(AuthCustomService);
-  // isAuthenicated = this.authService.isAuthenticated;
-
   readonly id = input.required<string>();
+  readonly stepperMode =input(false);
+
+  //Status loading
   readonly initial: LoadState<Hub> = { status: 'loading' };
   readonly deleting = signal(false);
   readonly deleteError = signal<string | null>(null);

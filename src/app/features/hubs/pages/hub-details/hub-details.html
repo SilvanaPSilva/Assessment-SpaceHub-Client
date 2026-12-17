@@ -15,19 +15,18 @@
     <div class="card border-primary shadow-sm">
         <div class="card-body">
             <h1 class="card-title text-primary"> Room {{ status.data.roomNumber }} </h1>
-            <!-- btn_BOOK THIS HUB -->
-            <button mat-flat-button [routerLink]="['/bookings/new', status.data._id]"> Book this Hub </button>
 
             <img class="hub-image" [src]="'/images/' + status.data.capacity + '.svg'" alt="Meeting room">
 
-            <p>Capacity: {{ status.data.capacity }}</p>
+            <p>Room capacity: {{ status.data.capacity }} people</p>
 
             @if ( status.data.equipment?.length ){
-            <p>Equipment: {{ status.data.equipment?.join(', ') }}</p>
+            <p>Available equipment: {{ status.data.equipment?.join(', ') }}</p>
             }
 
-            <p>Price: €{{ status.data.price }}</p>
+            <p>Daily rental rate: €{{ status.data.price }}</p>
 
+            @if(!stepperMode()){
             <!-- btn_Edit -->
             <a matButton="filled" [routerLink]="['/hubs', status.data._id, 'edit']">Edit</a>
 
@@ -43,7 +42,7 @@
             <p class="error">{{ message }}</p>
             }
             <p class="text-body-secondary small mb-0"> ID: {{ id() }} </p>
-
+            }
 
         </div>
     </div>

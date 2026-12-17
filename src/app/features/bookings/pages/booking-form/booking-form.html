@@ -72,6 +72,7 @@
                 }
 
                 <div class="actions">
+                    @if(!stepperMode()){
                     <!-- BTN_CANCEL -->
                     <button mat-stroked-button type="button" [routerLink]="['/hubs']"> Cancel </button>
 
@@ -84,6 +85,7 @@
                     <!-- BTN_BACK -->
                     <button mat-flat-button type="submit" [disabled]="bookingForm.invalid || saving()"> Save </button>
                     }
+                }
                 </div>
 
             </form>

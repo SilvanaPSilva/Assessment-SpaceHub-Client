@@ -1,9 +1,5 @@
 <div class="container py-4">
-    <h2 class="mb-4">BOOKING YOUR SPACE NOW</h2>
-
-    <button mat-flat-button routerLink="/hubs/new">
-        Add New Hub
-    </button>
+    <h2 class="mb-4">MEETING ROOMS</h2>
 
     @let status = state();
 
@@ -22,7 +18,7 @@
     } @else {
     <div class="hub-grid">
         @for (hub of status.data; track hub._id) {
-        <app-hub-card [hub]="hub" />
+        <app-hub-card [hub]="hub" [selected]="selectedHubId() === hub._id" [stepperMode]="stepperMode()" (hubSelected)="hubSelected.emit($event)" />
         }
     </div>
     }
