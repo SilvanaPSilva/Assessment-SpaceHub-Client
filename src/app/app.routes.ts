@@ -1,6 +1,9 @@
 import { Routes } from '@angular/router';
 
 import { Home } from './home/home/home';
+import { Account } from './features/users/account/account';
+import { RegisterForm } from './features/users/register/register';
+import { LoginComponent } from './features/users/login/login';
 
 import { HubList } from './features/hubs/pages/hub-list/hub-list';
 import { HubDetails } from './features/hubs/pages/hub-details/hub-details';
@@ -11,10 +14,7 @@ import { BookingForm } from './features/bookings/pages/booking-form/booking-form
 import { BookingDetails } from './features/bookings/pages/booking-details/booking-details';
 import { BookingStepper } from './features/bookings/pages/booking-stepper/booking-stepper';
 
-
-// import { RegisterForm } from './features/auth/pages/register/register';
-// import { LoginComponent } from './features/auth/pages/login/login';
-// import { authGuard } from './core/auth/auth-guard';
+import { authGuard } from './core/auth/auth-guard';
 
 export const routes: Routes = [
 
@@ -26,7 +26,8 @@ export const routes: Routes = [
     //RESERVATION STEPPER
     {
         path: 'bookings/reservation',
-        component: BookingStepper
+        component: BookingStepper,
+        canActivate: [authGuard]
     },
     //HUB    
     {
@@ -35,15 +36,17 @@ export const routes: Routes = [
     },
     {
         path: 'hubs/new',
-        component: HubForm
+        component: HubForm,
+        canActivate: [authGuard]
     },
     {
         path: 'hubs/:id/edit',
         component: HubForm,
+        canActivate: [authGuard]
     },
     {
         path: 'hubs/:id',
-        component: HubDetails
+        component: HubDetails,
     },
     //BOOKINGS
     {
@@ -52,23 +55,28 @@ export const routes: Routes = [
     },
     {
         path: 'bookings/new/:hubId',
-        component: BookingForm
+        component: BookingForm,
+        canActivate: [authGuard]
     },
     {
         path: 'bookings/:id/edit',
         component: BookingForm,
+        canActivate: [authGuard]
     },
     {
         path: 'bookings/:id',
         component: BookingDetails
     },
-    // {
-    //     path: 'register',
-    //     component: RegisterForm
-    // },
-    // {
-    //     path: 'login',
-    //     component: LoginComponent
-    // },
-
+    {
+        path: 'register',
+        component: RegisterForm
+    },
+    {
+        path: 'login',
+        component: LoginComponent
+    },
+    {
+        path: 'account',
+        component: Account
+    },
 ];

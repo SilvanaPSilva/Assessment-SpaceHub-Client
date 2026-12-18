@@ -1,15 +1,20 @@
-import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core';
+import { ApplicationConfig, provideBrowserGlobalErrorListeners,provideAppInitializer, inject } from '@angular/core';
 import { provideRouter, withComponentInputBinding } from '@angular/router';
-import { routes } from './app.routes';
-import { catchError, of } from 'rxjs';
 import { provideHttpClient, withInterceptors } from '@angular/common/http';
-
+import { errorInterceptor } from './core/interceptors/error.interceptor';
+import { AuthInterceptor } from './core/interceptors/auth.interceptor';
+import { AuthCustomService } from './core/auth/auth-custom.service';
+import { catchError, of } from 'rxjs';
+import { routes } from './app.routes';
 
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
-    provideHttpClient(),
     provideRouter(routes, withComponentInputBinding()),
-  ],
+    provideHttpClient(withInterceptors([errorInterceptor, AuthInterceptor])),
+    provideAppInitializer(() => {
+      const auth = inject(AuthCustomService);
+      return auth.refresh().pipe(catchError(() => of(null)));
+    }),
+  ]
 };
-

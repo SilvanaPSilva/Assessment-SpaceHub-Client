@@ -5,8 +5,6 @@ import { BookingService } from '../../services/booking.service';
 import { BookingCard } from '../../components/booking-card/booking-card';
 import { withLoadState } from '../../../../shared/load-state';
 
-
-
 @Component({
   imports: [BookingCard],
   selector: 'app-booking-list',
